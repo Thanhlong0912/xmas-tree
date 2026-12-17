@@ -1,0 +1,14 @@
+{
+  "name": "xmas-tree",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Ultra premium interactive 3D Christmas tree with hand-gesture control (Three.js + MediaPipe).",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test \"tests/*.test.js\""
+  }
+}
