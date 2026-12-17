@@ -24,5 +24,10 @@
   "volume": 0.7,
   "sound": true,
   "webcam": true,
-  "finaleShape": "heart"
+  "finaleShape": "heart",
+  "songs": [
+    "song1_yihuik.mp3",
+    "song2_yixun.mp3",
+    "song3.mp3"
+  ]
 }

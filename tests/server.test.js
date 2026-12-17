@@ -95,6 +95,9 @@ test("music upload accepts real audio only", async () => {
   assert.equal((await post("/api/music?name=tone.mp3", PNG)).status, 415);
   const cfg = await (await fetch(base + "/api/config")).json();
   assert.ok(cfg.songs.includes("tone.wav"));
+  // the song list is also written to config.json for static hosting
+  const saved = JSON.parse(await fsp.readFile(path.join(root, "config.json"), "utf8"));
+  assert.deepEqual(saved.songs, ["tone.wav"]);
 });
 
 test("static server hides server code, dotfiles and traversal", async () => {

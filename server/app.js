@@ -164,7 +164,8 @@ export function createApp({ root, log = console.log } = {}) {
     const songs = await listFiles(MUSIC_DIR, MUSIC_EXT);
     if (cfg.music && !songs.includes(path.basename(cfg.music))) cfg.music = songs[0] ? `assets/music/${songs[0]}` : "";
     else if (cfg.music) cfg.music = `assets/music/${path.basename(cfg.music)}`;
-    return { cfg, songs, changed: JSON.stringify(saved) !== JSON.stringify(cfg) };
+    // `songs` is stored too so static hosts (no API) still get the full playlist.
+    return { cfg, songs, changed: JSON.stringify(saved) !== JSON.stringify({ ...cfg, songs }) };
   }
 
   function writeConfig(cfg) {
@@ -193,7 +194,7 @@ export function createApp({ root, log = console.log } = {}) {
 
     if (url.pathname === "/api/config" && req.method === "GET") {
       const { cfg, songs, changed } = await readConfig();
-      if (changed) await writeConfig(cfg);
+      if (changed) await writeConfig({ ...cfg, songs });
       return send(res, 200, { ...cfg, songs, editable: true });
     }
 
@@ -216,7 +217,7 @@ export function createApp({ root, log = console.log } = {}) {
         const rest = onDisk.filter((n) => !order.includes(n));
         cfg.photos = [...order, ...rest].map((n) => `assets/photos/${n}`);
       }
-      await writeConfig(cfg);
+      await writeConfig({ ...cfg, songs });
       return send(res, 200, { ...cfg, songs, editable: true });
     }
 

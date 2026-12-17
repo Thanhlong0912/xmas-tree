@@ -1,0 +1,11 @@
+# Vercel hosts the page as static files: the local Node server and tests stay out.
+server/
+server.js
+tests/
+start.bat
+start.command
+package.json
+assets/longcat1.glb
+node_modules/
+.env*
+.vercel
